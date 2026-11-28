@@ -4958,4 +4958,21 @@ html body .is-root-container .cta-box .cta-box-title .cta-box-title-seg {
     color: #3b3746;
   }
 }
+html body .page-common-content .wp-block-flexible-table-block-table td[data-kubun=insurance] {
+  font-weight: 700;
+  color: #3f73c4;
+}
+
+@media (max-width: 767px) {
+  html body .page-common-content .wp-block-flexible-table-block-table:has(td img) td[data-kubun=insurance]::before {
+    background: #e6eefa;
+    color: #3f73c4;
+  }
+}
+@media (min-width: 768px) {
+  html body .page-common-content .wp-block-flexible-table-block-table:has(td img) td:nth-child(3),
+  html body .page-common-content .wp-block-flexible-table-block-table:has(td img) th:nth-child(3) {
+    white-space: nowrap;
+  }
+}
 /*# sourceMappingURL=block.css.map */
