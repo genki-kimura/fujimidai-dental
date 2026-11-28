@@ -5120,3 +5120,100 @@ html body .is-root-container .cta-box .cta-box-title .cta-box-title-seg {
     letter-spacing: 0.04em;
   }
 }
+
+// ==========================================================
+// 料金表（写真つき・5列の表）：スマホは1行＝1枚のカード表示（2026-11-28）
+//   左に写真、右に「名称／区分／素材／費用」を縦に並べる。横スクロールなし
+//   列の並びが「写真｜名称｜区分｜素材｜費用（税込）」の表が対象（:has(img) で判定）
+// ==========================================================
+@media (max-width: 767px) {
+  html body .page-common-content .wp-block-flexible-table-block-table:has(td img) {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+
+    table,
+    tbody {
+      display: block;
+      width: 100%;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      grid-auto-rows: auto;
+      align-content: start;
+      align-items: start;
+      height: auto !important;
+      column-gap: 14px;
+      row-gap: 6px;
+      margin: 0 0 10px;
+      padding: 14px;
+      border: 1px solid var(--tb-line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      display: block;
+      min-width: 0;
+      height: auto !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      background: none !important;
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: left !important;
+      vertical-align: top;
+    }
+
+    td:nth-child(1) {
+      grid-row: 1 / span 4;
+      align-self: start;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+      }
+    }
+
+    td:nth-child(2) {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    td:nth-child(3)::before,
+    td:nth-child(4)::before,
+    td:nth-child(5)::before {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 0 6px;
+      border-radius: 3px;
+      background: #f1edf8;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.8;
+      color: #7e69a9;
+    }
+
+    td:nth-child(3)::before { content: "区分"; }
+    td:nth-child(4)::before { content: "素材"; }
+    td:nth-child(5)::before { content: "費用"; }
+
+    td:nth-child(5) {
+      font-size: 15px;
+      font-weight: 700;
+      color: #3b3746;
+    }
+  }
+}
