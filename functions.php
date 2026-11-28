@@ -746,3 +746,14 @@ function fdc_tel_nowrap( $html ) {
     return implode( '', $parts );
 }
 add_filter( 'the_content', 'fdc_tel_nowrap', 20 );
+
+/**
+ * 料金表の「保険診療」のセルに目印を付ける（CSSで青く表示するため）
+ */
+function fdc_mark_insurance_cell( $html ) {
+    if ( ! is_string( $html ) || strpos( $html, '保険診療' ) === false ) {
+        return $html;
+    }
+    return preg_replace( '#<td((?:(?!data-kubun)[^>])*)>\s*保険診療\s*</td>#u', '<td$1 data-kubun="insurance">保険診療</td>', $html );
+}
+add_filter( 'the_content', 'fdc_mark_insurance_cell', 21 );

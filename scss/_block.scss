@@ -5217,3 +5217,24 @@ html body .is-root-container .cta-box .cta-box-title .cta-box-title-seg {
     }
   }
 }
+
+// 料金表の「保険診療」は青で区別（functions.php の fdc_mark_insurance_cell で目印）（2026-11-28）
+html body .page-common-content .wp-block-flexible-table-block-table td[data-kubun="insurance"] {
+  font-weight: 700;
+  color: #3f73c4;
+}
+
+@media (max-width: 767px) {
+  html body .page-common-content .wp-block-flexible-table-block-table:has(td img) td[data-kubun="insurance"]::before {
+    background: #e6eefa;
+    color: #3f73c4;
+  }
+}
+
+// PC：写真つきの料金表の「区分」列（保険診療／自由診療）は改行しない
+@media (min-width: 768px) {
+  html body .page-common-content .wp-block-flexible-table-block-table:has(td img) td:nth-child(3),
+  html body .page-common-content .wp-block-flexible-table-block-table:has(td img) th:nth-child(3) {
+    white-space: nowrap;
+  }
+}
