@@ -12918,3 +12918,9 @@ html body .implant-flow__step-text.implant-flow__step-text.implant-flow__step-te
   font-size: 15px;
   line-height: 1.8;
 }
+
+@media screen and (min-width: 768px) {
+  html body .implant-flow__step-text.implant-flow__step-text.implant-flow__step-text {
+    font-size: 16px;
+  }
+}
