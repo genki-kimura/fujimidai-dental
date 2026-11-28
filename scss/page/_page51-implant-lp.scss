@@ -2482,7 +2482,7 @@ html:has(.implant-lp) {
   // 画面が狭いときは、はみ出さないように伸ばす量を自動で減らします
   &__body {
     padding-top: 20px;
-    margin-right: min(0px, max(-120px, calc((1080px - 100vw) / 2 + 20px)));
+    margin-right: 0; // 下の経歴カードと右端をそろえる（2026-11-28。以前は右へ最大120px伸ばしていた）
   }
 
   &__catch {
