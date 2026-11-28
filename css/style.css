@@ -22150,7 +22150,7 @@ html:has(.implant-lp) {
 }
 .implant-doctor__body {
   padding-top: 20px;
-  margin-right: min(0px, max(-120px, (1080px - 100vw) / 2 + 20px));
+  margin-right: 0;
 }
 .implant-doctor__catch {
   margin: 0;
