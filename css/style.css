@@ -32176,6 +32176,11 @@ html body .implant-flow__step-text.implant-flow__step-text.implant-flow__step-te
   line-height: 1.8;
 }
 
+@media screen and (min-width: 768px) {
+  html body .implant-flow__step-text.implant-flow__step-text.implant-flow__step-text {
+    font-size: 16px;
+  }
+}
 /* ----------------------------------------
 本文の文字サイズ 15px 以上に統一（2026-11-28）
 TOP・フッターの本文系テキスト（注釈・ラベル・ボタンは対象外）
