@@ -941,7 +941,7 @@ $mv_circles = array(
                 $greeting_career = array(
                         array('year' => '2001', 'lines' => array('東京医科歯科大学歯学部卒業')),
                         array('year' => '2019', 'lines' => array('東京医科歯科大学歯学部附属病院', '国立成育医療研究センター', '医療法人社団明翔会いしかわ歯科医院理事')),
-                        array('year' => '2019', 'lines' => array('富士見台さくら歯科 開院')),
+                        array('year' => '2019', 'lines' => array('医療法人社団以和貴会 富士見台さくら歯科 開院')),
                 );
                 $greeting_member = array(
                         array('日本口腔インプラント学会認定', '口腔インプラント専門医'),
@@ -971,9 +971,9 @@ $mv_circles = array(
                                 <p class="Greeting__text">「関わるすべての人と、深いつながりを」。私たちは、痛みに配慮し、できるだけ歯を残す治療を大切にしています。予防から審美、インプラント、そして訪問診療まで、地域のかかりつけとして生涯にわたり伴走します。</p>
 
                                 <div class="Greeting__name">
-                                        <span class="Greeting__name-role">院長</span>
+                                        <span class="Greeting__name-note">医療法人社団以和貴会 富士見台さくら歯科</span>
+                                        <span class="Greeting__name-role">理事長・院長</span>
                                         <strong class="Greeting__name-main">芳賀 浩昭</strong>
-                                        <span class="Greeting__name-note">日本口腔インプラント学会認定　口腔インプラント専門医</span>
                                 </div>
 
                                 <div class="Greeting__profile">
