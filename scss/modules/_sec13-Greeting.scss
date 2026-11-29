@@ -183,7 +183,10 @@ Greeting（院長挨拶）
     color: #2e2a33;
   }
 
+  // 法人名＋医院名は名前の上の行に（2026-11-28）
   &__name-note {
+    flex-basis: 100%;
+    margin-bottom: -2px;
     font-size: 13px;
     letter-spacing: 0.05em;
     color: #6e6875;
