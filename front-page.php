@@ -397,7 +397,7 @@ $mv_circles = array(
                                 'en'    => 'IMPLANT',
                                 'title' => 'インプラント',
                                 'sub'   => '',
-                                'text'  => '日本口腔インプラント学会認定 口腔インプラント専門医による施術',
+                                'text'  => '日本口腔インプラント学会認定|口腔インプラント専門医による施術', // | の位置で改行
                                 'url'   => home_url('/treatment/implant/'),
                                 'file'  => 'Recommend01.webp',
                                 'alt'   => 'インプラントの模型イメージ',
@@ -478,7 +478,7 @@ $mv_circles = array(
                                                                 <span class="Recommend__name-sub"><?php echo esc_html($item['sub']); ?></span>
                                                         <?php endif; ?>
                                                 </p>
-                                                <p class="Recommend__text"><?php echo esc_html($item['text']); ?></p>
+                                                <p class="Recommend__text"><?php echo implode('<br>', array_map('esc_html', explode('|', $item['text']))); ?></p>
                                                 <a class="Recommend__btn" href="<?php echo esc_url($item['url']); ?>">詳しくはこちら<span aria-hidden="true">→</span></a>
                                         </li>
                                 <?php endforeach; ?>
