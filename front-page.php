@@ -725,7 +725,7 @@ $mv_circles = array(
                 $reason_dir    = get_template_directory_uri() . '/img/';
                 $reason_points = array(
                         array(
-                                'title' => '専門医による、確かな技術',
+                                'title' => '専門医による確かな技術',
                                 'text'  => '日本口腔インプラント学会認定　口腔インプラント専門医・歯学博士（東京医科歯科大学出身）が診療。予防から専門治療まで幅広く対応。',
                                 'text_sp' => '日本口腔インプラント学会認定　口腔インプラント専門医・歯学博士（東京医科歯科大学出身）が診療。',
                         ),
