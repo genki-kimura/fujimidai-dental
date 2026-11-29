@@ -4968,6 +4968,10 @@ Greeting（院長挨拶）
   color: #2e2a33;
 }
 .Greeting__name-note {
+  -webkit-flex-basis: 100%;
+      -ms-flex-preferred-size: 100%;
+          flex-basis: 100%;
+  margin-bottom: -2px;
   font-size: 13px;
   letter-spacing: 0.05em;
   color: #6e6875;
