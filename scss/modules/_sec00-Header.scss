@@ -523,9 +523,10 @@ $header-menu-line: #ddd7ea;
     }
 
     &__menu-btn {
+      position: relative; // 矢印を右端に置くため
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center; // 文字は中央揃え（2026-11-28）
       gap: 12px;
       min-height: 50px;
       padding: 0 22px 0 24px;
@@ -550,7 +551,9 @@ $header-menu-line: #ddd7ea;
     &__menu-btn-text {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 1px;
+      text-align: center;
     }
 
     &__menu-btn-sub {
@@ -567,9 +570,13 @@ $header-menu-line: #ddd7ea;
     }
 
     &__menu-btn-arrow {
+      position: absolute;
+      top: 50%;
+      right: 22px;
       flex-shrink: 0;
       font-size: 20px;
       line-height: 1;
+      transform: translateY(-50%);
     }
 
     &__menu-tel {
