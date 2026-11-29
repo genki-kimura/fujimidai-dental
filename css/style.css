@@ -4266,7 +4266,7 @@ Information
 .Reason__item-title {
   margin: 0;
   font-family: "Shippori Mincho", "Noto Serif JP", "Yu Mincho", "游明朝", serif;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   line-height: 22px;
   letter-spacing: 0.1em;
@@ -4467,7 +4467,7 @@ Information
     margin-right: 10px;
   }
   .Reason__item-title {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.4;
   }
   .Reason__item-text {
