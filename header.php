@@ -90,6 +90,7 @@ $menu_about = array(
     // array('label' => '症例紹介',         'url' => '/case/'), // 非表示中（再表示する場合は先頭の // を外す）
     array('label' => 'コラム',           'url' => '/column/'),
     array('label' => 'アクセス案内',     'url' => '/access/'),
+    array('label' => 'お知らせ',         'url' => '/news/'),
 );
 
 // 写真つきの3つ（写真は img フォルダ内）

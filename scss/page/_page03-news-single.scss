@@ -161,7 +161,8 @@ $ns-text-font: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-se
     padding: 0;
   }
 
-  .page-numbers {
+  // ul にも page-numbers が付くため、丸は li の中の番号だけに付ける
+  li > .page-numbers {
     display: flex;
     align-items: center;
     justify-content: center;

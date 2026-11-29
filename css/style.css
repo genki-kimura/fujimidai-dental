@@ -8162,7 +8162,7 @@ message mv
   margin: 0;
   padding: 0;
 }
-.page-common-content .news-archive-pagination .page-numbers {
+.page-common-content .news-archive-pagination li > .page-numbers {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -8190,15 +8190,15 @@ message mv
   -webkit-transition: background-color 0.2s, color 0.2s;
   transition: background-color 0.2s, color 0.2s;
 }
-.page-common-content .news-archive-pagination .page-numbers:hover {
+.page-common-content .news-archive-pagination li > .page-numbers:hover {
   background: #f4f1fb;
 }
-.page-common-content .news-archive-pagination .page-numbers.current {
+.page-common-content .news-archive-pagination li > .page-numbers.current {
   border-color: #7e69a9;
   background: #7e69a9;
   color: #fff;
 }
-.page-common-content .news-archive-pagination .page-numbers.dots {
+.page-common-content .news-archive-pagination li > .page-numbers.dots {
   border-color: transparent;
 }
 
