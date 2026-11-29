@@ -554,7 +554,7 @@ Mv sp（丸く切り取った写真4つを、文字とバッジのまわりに�
     }
 
     &__badge-text {
-      font-size: max(11px, #{s(25)});
+      font-size: calc(max(11px, #{s(25)}) + 1px); // 2026-11-28 1px大きく
       line-height: 1.4;
       letter-spacing: 0.04em;
     }
@@ -644,7 +644,7 @@ Mv sp（丸く切り取った写真4つを、文字とバッジのまわりに�
     height: calc(110 * var(--mv-sp));
   }
   .Mv__badge:nth-child(2) .Mv__badge-text {
-    font-size: max(10px, calc(22 * var(--mv-sp)));
+    font-size: calc(max(10px, calc(22 * var(--mv-sp))) + 1px); // 2026-11-28 1px大きく
     line-height: 1.35;
     letter-spacing: 0.02em;
   }
