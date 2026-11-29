@@ -228,7 +228,7 @@ $mv_circles = array(
                                 </div>
                                 <div class="About__card-body">
                                         <p class="About__card-title">すべての、大切な人へ。</p>
-                                        <p class="About__card-text">歯科医療を通じて、皆さまの心と体の健康、そして幸福な人生へ。<br class="About__br">「愛と信頼、安らぎに満ち溢れた空間」を実現し、“自分の大切な人<br class="About__br">だったら”という視点で、お一人おひとりに向き合います。</p>
+                                        <p class="About__card-text">歯科医療を通じて、皆さまの心と体の健康、そして幸福な人生へ。<br class="About__br">「愛と信頼、安らぎに満ち溢れた空間」を実現し、“自分の大切な人<br class="About__br">だったら”という視点で、一人ひとりに向き合います。</p>
                                         <a class="About__btn" href="<?php echo esc_url(home_url('/philosophy/')); ?>"><span class="About__btn-text"><span class="About__btn-line">「当院の理念」</span><span class="About__btn-line">詳しくはこちら</span></span></a>
                                 </div>
                         </div>
