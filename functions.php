@@ -757,3 +757,29 @@ function fdc_mark_insurance_cell( $html ) {
     return preg_replace( '#<td((?:(?!data-kubun)[^>])*)>\s*保険診療\s*</td>#u', '<td$1 data-kubun="insurance">保険診療</td>', $html );
 }
 add_filter( 'the_content', 'fdc_mark_insurance_cell', 21 );
+
+
+/**
+ * お知らせ一覧（/news/）の SEOタイトル・説明文（Yoast）
+ */
+add_filter( 'wpseo_title', function ( $title ) {
+    if ( is_post_type_archive( 'news' ) && ! is_paged() ) {
+        return 'お知らせ｜中野区上鷺宮・練馬区 富士見台さくら歯科';
+    }
+    if ( is_post_type_archive( 'news' ) && is_paged() ) {
+        return 'お知らせ（' . get_query_var( 'paged' ) . 'ページ目）｜中野区上鷺宮・練馬区 富士見台さくら歯科';
+    }
+    return $title;
+} );
+add_filter( 'wpseo_metadesc', function ( $desc ) {
+    if ( is_post_type_archive( 'news' ) ) {
+        return '富士見台さくら歯科からのお知らせ一覧です。休診日や診療時間の変更、医院からのご案内を掲載しています。';
+    }
+    return $desc;
+} );
+add_filter( 'wpseo_opengraph_title', function ( $title ) {
+    return is_post_type_archive( 'news' ) ? 'お知らせ｜中野区上鷺宮・練馬区 富士見台さくら歯科' : $title;
+} );
+add_filter( 'wpseo_opengraph_desc', function ( $desc ) {
+    return is_post_type_archive( 'news' ) ? '富士見台さくら歯科からのお知らせ一覧です。休診日や診療時間の変更、医院からのご案内を掲載しています。' : $desc;
+} );
