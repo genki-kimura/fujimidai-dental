@@ -214,7 +214,7 @@ get_header();
         <div class="implant-fv__visual" aria-hidden="true">
             <picture>
                 <source media="(max-width: 1023px)" srcset="<?php echo esc_url($ilp_img_dir . 'implant-lp-fv-photo-sp.webp'); ?>" width="855" height="1140">
-                <img class="implant-fv__photo" src="<?php echo esc_url($ilp_img_dir . 'implant-lp-fv-photo.webp'); ?>" alt="" width="2203" height="2100" fetchpriority="high">
+                <img class="implant-fv__photo" src="<?php echo esc_url($ilp_img_dir . 'implant-lp-fv-photo.webp'); ?>" alt="院長 芳賀浩昭" width="2203" height="2100" fetchpriority="high">
             </picture>
 
             <!-- 金の線・光の帯・下の波（PC／SPで画像を切り替え） -->
@@ -223,7 +223,7 @@ get_header();
                 <img class="implant-fv__deco" src="<?php echo esc_url($ilp_img_dir . 'implant-lp-fv-deco.webp'); ?>" alt="" width="4098" height="2100">
             </picture>
 
-            <img class="implant-fv__model" src="<?php echo esc_url($ilp_img_dir . 'implant-lp-fv-model.webp'); ?>" alt="" width="540" height="799">
+            <img class="implant-fv__model" src="<?php echo esc_url($ilp_img_dir . 'implant-lp-fv-model.webp'); ?>" alt="インプラントの模型" width="540" height="799">
         </div>
 
         <div class="implant-fv__inner">
@@ -330,7 +330,7 @@ get_header();
     ?>
     <section class="implant-trouble" id="trouble">
         <div class="implant-trouble__photo" aria-hidden="true">
-            <img src="<?php echo esc_url($ilp_img_dir . 'implant-lp-why-now01.webp'); ?>" alt="" width="1800" height="1536" loading="lazy">
+            <img src="<?php echo esc_url($ilp_img_dir . 'implant-lp-why-now01.webp'); ?>" alt="歯のことで悩み、頬に手を当てる男性" width="1800" height="1536" loading="lazy">
         </div>
 
         <div class="implant-trouble__inner">
@@ -560,7 +560,7 @@ get_header();
                 <ul class="implant-about__parts">
                     <?php foreach ($ilp_about_parts as $part) : ?>
                         <li class="implant-about__part">
-                            <img class="implant-about__part-img" src="<?php echo esc_url($ilp_img($part['img'])); ?>" alt="" width="84" height="84" loading="lazy">
+                            <img class="implant-about__part-img" src="<?php echo esc_url($ilp_img($part['img'])); ?>" alt="<?php echo esc_attr('インプラントの構造：' . $part['title']); ?>" width="84" height="84" loading="lazy">
                             <div class="implant-about__part-body">
                                 <?php if ($part['tag']) : ?><span class="implant-about__part-tag"><?php echo esc_html($part['tag']); ?></span><?php endif; ?>
                                 <p class="implant-about__part-title"><?php echo esc_html($part['title']); ?></p>
@@ -682,7 +682,7 @@ get_header();
                 <figure class="implant-problem__video">
                     <div class="implant-problem__video-frame" data-youtube-id="<?php echo esc_attr($ilp_problem_video_id); ?>" data-video-title="介護 × インプラント（YouTube）">
                         <?php if ($ilp_problem_thumb_url) : ?>
-                            <img class="implant-problem__video-thumb" src="<?php echo esc_url($ilp_problem_thumb_url); ?>" alt="" width="640" height="360" loading="lazy">
+                            <img class="implant-problem__video-thumb" src="<?php echo esc_url($ilp_problem_thumb_url); ?>" alt="動画「介護 × インプラント」のサムネイル" width="640" height="360" loading="lazy">
                         <?php endif; ?>
                         <button type="button" class="implant-problem__video-play" data-video-play aria-label="動画「介護 × インプラント」を再生する"<?php echo $ilp_problem_video_id ? '' : ' disabled'; ?>>
                             <span class="implant-problem__video-play-icon" aria-hidden="true"></span>
@@ -1000,7 +1000,7 @@ get_header();
             <ul class="implant-consult__methods">
                 <?php foreach ($ilp_consult_methods as $m) : ?>
                     <li class="implant-consult__method">
-                        <img class="implant-consult__method-img" src="<?php echo esc_url($ilp_img($m['img'])); ?>" alt="" width="1060" height="400" loading="lazy">
+                        <img class="implant-consult__method-img" src="<?php echo esc_url($ilp_img($m['img'])); ?>" alt="<?php echo esc_attr($m['title'] . 'の説明イメージ'); ?>" width="1060" height="400" loading="lazy">
                         <div class="implant-consult__method-body">
                             <p class="implant-consult__for"><span class="implant-consult__for-tag">こんな方へ</span><?php echo esc_html($m['for']); ?></p>
                             <h4 class="implant-consult__method-title"><?php echo esc_html($m['title']); ?></h4>
@@ -1294,7 +1294,7 @@ get_header();
                 <?php foreach ($ilp_flow_steps as $i => $st) : ?>
                     <li class="implant-flow__step" id="flow-step<?php echo esc_attr($i + 1); ?>">
                         <span class="implant-flow__step-num" aria-hidden="true"><span class="implant-flow__step-en">STEP</span><?php echo esc_html(sprintf('%02d', $i + 1)); ?></span>
-                        <img class="implant-flow__step-img" src="<?php echo esc_url($ilp_img(sprintf('implant-lp-flow%02d.webp', $i + 1))); ?>" alt="" width="600" height="400" loading="lazy">
+                        <img class="implant-flow__step-img" src="<?php echo esc_url($ilp_img(sprintf('implant-lp-flow%02d.webp', $i + 1))); ?>" alt="<?php echo esc_attr(sprintf('STEP%02d %s', $i + 1, $st['title'])); ?>" width="600" height="400" loading="lazy">
                         <div class="implant-flow__step-body">
                             <h3 class="implant-flow__step-title"><?php echo esc_html($st['title']); ?></h3>
                             <p class="implant-flow__time"><img class="implant-flow__clock" src="<?php echo esc_url($ilp_img_dir . 'implant-lp-flow-clock.webp'); ?>" alt="" width="14" height="14" loading="lazy"><?php echo esc_html($st['time']); ?></p>
