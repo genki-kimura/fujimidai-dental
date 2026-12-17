@@ -29,9 +29,7 @@
     <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/img/favicon.ico" sizes="any">
     <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="<?php echo get_template_directory_uri(); ?>/img/apple-touch-icon.png">
-    <meta property="og:title" content="">
-    <meta property="og:description" content="">
-    <meta property="og:image" content="<?php echo get_template_directory_uri(); ?>/img/OGP.jpg">
+    <?php // OGP（og:title / og:description / og:image）は Yoast SEO が出力。画像がないページは functions.php で OGP.jpg を補う ?>
     <?php get_template_part('/json/json-basic'); ?>
     <?php get_template_part('/json/json-faq'); ?>
     <?php if(is_single()){get_template_part('/json/json-column');}; ?>
