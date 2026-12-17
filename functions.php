@@ -798,6 +798,6 @@ add_action( 'wpseo_add_opengraph_images', function ( $images ) {
         }
     }
     if ( is_object( $images ) && method_exists( $images, 'add_image' ) ) {
-        $images->add_image( get_template_directory_uri() . '/img/OGP.jpg' );
+        $images->add_image( get_template_directory_uri() . '/img/OGP-2026.jpg' ); // 徒歩5分・加盟院に修正した版（2026-12-17）
     }
 } );
