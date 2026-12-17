@@ -546,7 +546,7 @@ $wl_consult = array(
     'en'        => 'BRIDAL CONSULTATION',
     'title'     => array('大切な”ハレノヒ”の{br}日程が決まったら、', '早めのご相談を。'),
     'web_label' => 'WEB予約はこちら',
-    'web_url'   => $wl_consult_web ?: '#', // TODO：予約ページのURL（フッター設定が空のときの初期値）
+    'web_url'   => $wl_consult_web ?: 'https://whiteessence.resv.jp/reserve/calendar.php?_gl=1%2A1noyu9q%2A_gcl_au%2AOTk2MzI4MDgxLjE3OTQ0NjE1ODA.%2A_ga%2AMzAyODE3NjMzLjE3ODkwMTY0NjQ.%2A_ga_3LL4QF1Q3N%2AczE3OTQ0NjE1ODEkbzkkZzEkdDE3OTQ0NjE1ODEkajYwJGwwJGgw&_rb_uid=608ee08355bc340a45a883b2edc23d161785999482658&_rb_sid=67511789016467601&hc_uus=fe5c5ce0b55cc9f550f5976a45949983&matid#_rb_uid=608ee08355bc340a45a883b2edc23d161785999482658&_rb_sid=67511789016467601&hc_uus=fe5c5ce0b55cc9f550f5976a45949983&matid', // 設定が空のときはホワイトニング予約（ヘッダーと同じURL）
     'tel'       => $wl_consult_tel ?: '03-5848-9373',
     'tel_icon'  => 'whitening-lp-bridal-consultation02.webp', // 電話番号の前のアイコン（未設置の間は、CSSの電話マークが表示されます）
     'image'     => array('whitening-lp-bridal-consultation01.webp', 'ブーケとベールをつけて振り返り、微笑む花嫁', 1122, 1402),
@@ -718,27 +718,27 @@ $wl_option = array(
     'items'     => array(
         array(
             'title' => 'オーラルスパクリーニング',
-            'url'   => '#', // TODO：リンク先URL（1番目）
+            'url'   => home_url('/treatment/dental-esthetic/#spa'), // デンタルエステの該当メニュー
             'image' => array('whitening-lp-option01.webp', '女性にオーラルスパクリーニングを行う様子', 1448, 1086, '50% 50%'),
         ),
         array(
             'title' => 'UFB（ウルトラファインバブル）クリーニング',
-            'url'   => '#', // TODO：リンク先URL（2番目）
+            'url'   => home_url('/treatment/dental-esthetic/#ufb'), // デンタルエステの該当メニュー
             'image' => array('whitening-lp-option02.webp', '微細な泡で歯をクリーニングするイメージ', 1448, 1086, '50% 50%'),
         ),
         array(
             'title' => 'オーラルリフレクソロジー',
-            'url'   => '#', // TODO：リンク先URL（3番目）
+            'url'   => home_url('/treatment/dental-esthetic/#reflexology'), // デンタルエステの該当メニュー
             'image' => array('whitening-lp-option03.webp', '顔まわりのマッサージを受けてリラックスする女性', 1448, 1086, '50% 50%'),
         ),
         array(
             'title' => '歯ぐきピーリング・リップエステ',
-            'url'   => '#', // TODO：リンク先URL（4番目）
+            'url'   => home_url('/treatment/dental-esthetic/#peeling'), // デンタルエステの該当メニュー
             'image' => array('whitening-lp-option04.webp', '口元のケアを受ける女性', 1448, 1086, '50% 50%'),
         ),
         array(
             'title' => 'ホームケア用品（歯磨き粉・歯ブラシ 等）',
-            'url'   => '#', // TODO：リンク先URL（6番目）
+            'url'   => home_url('/treatment/dental-esthetic/#go_zi_zhaidenokea_yong_pin'), // デンタルエステの該当メニュー
             'image' => array('whitening-lp-option06.webp', 'ホームケア用の歯ブラシ・歯磨き粉・マウスウォッシュ', 1448, 1086, '50% 50%'),
         ),
     ),
