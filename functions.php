@@ -783,3 +783,21 @@ add_filter( 'wpseo_opengraph_title', function ( $title ) {
 add_filter( 'wpseo_opengraph_desc', function ( $desc ) {
     return is_post_type_archive( 'news' ) ? '富士見台さくら歯科からのお知らせ一覧です。休診日や診療時間の変更、医院からのご案内を掲載しています。' : $desc;
 } );
+
+
+/**
+ * Yoast の OGP 画像：アイキャッチ等の画像がないページは、医院共通の OGP.jpg を使う
+ * （以前は header.php で空の og:title / og:description と OGP.jpg を直接出力していた）
+ */
+add_action( 'wpseo_add_opengraph_images', function ( $images ) {
+    // アイキャッチや本文中の画像があるページは、Yoast がそちらを使うので何もしない
+    if ( is_singular() ) {
+        $post_id = get_queried_object_id();
+        if ( has_post_thumbnail( $post_id ) || false !== strpos( (string) get_post_field( 'post_content', $post_id ), '<img' ) ) {
+            return;
+        }
+    }
+    if ( is_object( $images ) && method_exists( $images, 'add_image' ) ) {
+        $images->add_image( get_template_directory_uri() . '/img/OGP.jpg' );
+    }
+} );
