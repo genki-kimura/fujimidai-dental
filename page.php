@@ -24,7 +24,6 @@ if ($parent_id) {
     <div class="page-common-head__inner inner860">
         <h1 class="page-common-head__title"><?php the_title(); ?></h1>
     </div>
-    <img class="page-common-head__image" src="<?php echo get_template_directory_uri(); ?>/img/Group 518.webp" alt="">
 </section>
 <?php if (function_exists('yoast_breadcrumb')) {
     yoast_breadcrumb('<p id="breadcrumbs">', '</p>');
