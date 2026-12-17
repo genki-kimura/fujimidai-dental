@@ -1,117 +1,51 @@
 <?php
-    // ページのタイトル
-    $page_title = get_the_title();
-
-    // コピーライトの日付
-    $copyright_year = '2024'; // ここにコピーライトの日付を設定してください
-
-    // ページの概要（description）
-    $page_description = ''; // ここにページの概要を設定してください
-
-    // 現在表示されているページのURL
-    $current_url = ( is_ssl() ? 'https://' : 'http://' ) . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
-
-    // JSON-LDデータの構築
-    $json_ld = array(
-        '@context' => 'http://schema.org',
-        '@type' => 'website',
-        'name' => '',
-        'inLanguage' => 'jp',
-        'publisher' => array(
-            '@type' => 'Organization',
-            'name' => '',
-            'logo' => array(
-                '@type' => 'ImageObject',
-                'url' => ''
-            )
+/**
+ * 構造化データ（JSON-LD）：歯科医院の基本情報（Dentist）
+ * ・サイト名や運営者（WebSite / Organization）は Yoast SEO が出力するため、ここでは医院情報のみ出力
+ * ・2026-12-17：別医院のテンプレート値（店舗名・座標・診療時間）が残っていたため、富士見台さくら歯科の情報に修正
+ * ・診療時間：月〜土 9:00〜12:00／13:00〜18:00（木曜午後は休診。祝日のある週のみ木曜午後も診療）、日曜・祝日休診
+ */
+$fdc_dentist = array(
+    '@context'           => 'https://schema.org',
+    '@type'              => 'Dentist',
+    'name'               => '富士見台さくら歯科',
+    'parentOrganization' => array(
+        '@type' => 'Organization',
+        'name'  => '医療法人社団以和貴会',
+    ),
+    'image'              => get_template_directory_uri() . '/img/OGP-2026.jpg',
+    'logo'               => get_template_directory_uri() . '/img/Logo.png',
+    'url'                => home_url( '/' ),
+    'telephone'          => '+81-3-5848-9373',
+    'address'            => array(
+        '@type'           => 'PostalAddress',
+        'postalCode'      => '165-0031',
+        'addressRegion'   => '東京都',
+        'addressLocality' => '中野区',
+        'streetAddress'   => '上鷺宮3-16-9',
+        'addressCountry'  => 'JP',
+    ),
+    'geo'                => array(
+        '@type'     => 'GeoCoordinates',
+        'latitude'  => 35.7351669,
+        'longitude' => 139.6320792,
+    ),
+    'openingHoursSpecification' => array(
+        array(
+            '@type'     => 'OpeningHoursSpecification',
+            'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ),
+            'opens'     => '09:00',
+            'closes'    => '12:00',
         ),
-        'copyrightYear' => $copyright_year,
-        'headline' => $page_title,
-        'description' => $page_description,
-        'url' => $current_url
-    );
-
-    // JSON-LDのスクリプトを出力
-    echo '<script type="application/ld+json">' . wp_json_encode($json_ld) . '</script>';
-?>
-
-<script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "MedicalBusiness", 
-    "image": [
-        "https://naminamicl.jp/wp-content/themes/naminamicl.jp/img/OGP.jpg"
-    ],
-    "name": "店舗名",
-    "description":"",
-    "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "",
-        "addressLocality": "",
-        "addressRegion": "",
-        "postalCode": "",
-        "addressCountry": "JP"
-    },
-    "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 35.634376,
-        "longitude": 139.711366
-    },
-    "url": "",
-    "telephone": "",
-    "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Thursday",
-                    "Friday"
-                ],
-                "opens": "09:00",
-                "closes": "13:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Monday",
-                    "Tuesday",
-                    "Thursday",
-                    "Friday"
-                ],
-                "opens": "14:30",
-                "closes": "19:30"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "Wednesday",
-                "opens": "09:00",
-                "closes": "13:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": "Wednesday",
-                "opens": "14:30",
-                "closes": "17:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Saturday",
-                    "Sunday"
-                ],
-                "opens": "09:00",
-                "closes": "13:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": [
-                    "Saturday",
-                    "Sunday"
-                ],
-                "opens": "14:30",
-                "closes": "17:00"
-            }
-        ]
-    }
-</script>
+        array(
+            '@type'     => 'OpeningHoursSpecification',
+            'dayOfWeek' => array( 'Monday', 'Tuesday', 'Wednesday', 'Friday', 'Saturday' ),
+            'opens'     => '13:00',
+            'closes'    => '18:00',
+        ),
+    ),
+    'sameAs'             => array(
+        'https://www.instagram.com/sakura0828we/',
+    ),
+);
+echo '<script type="application/ld+json">' . wp_json_encode( $fdc_dentist, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
