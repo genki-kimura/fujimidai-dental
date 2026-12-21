@@ -318,5 +318,14 @@ $is_implant_lp = is_page_template('implant-lp.php');
     </button>
 
     <?php wp_footer(); ?>
+
+    <?php // 旧サイトから引き継ぎ（試験設置）：UserWay / NOMOCA AIチャットボット / yobikake AI離脱防止ポップアップ ?>
+    <script src="https://cdn.userway.org/widget.js" data-account="iURiULfmne"></script>
+    <script>
+    const setTimeOutFalse = () => { const instance = window.responsiveVoice; if (instance) { instance.enableEstimationTimeout = false } setTimeout(() => setTimeOutFalse(), 100); }; setTimeOutFalse();
+    </script>
+    <script src="https://console.nomoca-ai.com/api/chatbot?bid=NDI3MTM5NTItNjU3MS01OGYxLTVmN2ItZmY2MWEzMmY5NTBkOkJvdDozNTQ=&mb=50px"></script>
+    <!--20260604 GranTaire依頼設置コード（離脱防止ポップアップ）-->
+    <script src="https://yobikake-ai.vercel.app/widget.js" data-clinic="fujimidaidc" async></script>
 </body>
 </html>
