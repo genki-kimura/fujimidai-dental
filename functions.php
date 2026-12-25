@@ -801,3 +801,48 @@ add_action( 'wpseo_add_opengraph_images', function ( $images ) {
         $images->add_image( get_template_directory_uri() . '/img/OGP-2026.jpg' ); // 徒歩5分・加盟院に修正した版（2026-12-17）
     }
 } );
+
+/* ----------------------------------------
+ログイン画面（医院ロゴ＋TOPの写真を背景に、サイトの紫で統一）
+---------------------------------------- */
+add_filter('login_headerurl', function () { return home_url('/'); });
+add_filter('login_headertext', function () { return '富士見台さくら歯科'; });
+add_filter('login_display_language_dropdown', '__return_false');
+add_action('login_enqueue_scripts', function () {
+  wp_enqueue_style('fdc-login-fonts', 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600&display=swap', array(), null);
+});
+// login.css より後に読ませるため login_head で出力
+add_action('login_head', function () {
+  $uri  = get_template_directory_uri();
+  $logo = esc_url($uri . '/img/Logo.png');
+  $bg   = esc_url($uri . '/img/Mv01.webp');
+  echo '<style>
+body.login{background:#f7f4fb;font-family:"Noto Sans JP",sans-serif;color:#3a3346;position:relative}
+body.login::before{content:"";position:fixed;inset:-40px;background:url(' . $bg . ') center/cover no-repeat;filter:blur(14px);opacity:.5;z-index:-2}
+body.login::after{content:"";position:fixed;inset:0;background:linear-gradient(160deg,rgba(247,244,251,.72),rgba(239,231,248,.6));z-index:-1}
+#login{width:360px;padding:8vh 0 24px}
+.login h1.wp-login-logo a{background:url(' . $logo . ') center/contain no-repeat!important;width:240px!important;height:57px!important;margin:0 auto 10px;display:block}
+.login h1.wp-login-logo::after{content:"管理画面ログイン";display:block;text-align:center;margin:0 0 26px;font-family:"Shippori Mincho",serif;font-size:13px;letter-spacing:.2em;color:#7f6ba6}
+.login form{background:#fff;border:1px solid #e4dcef;border-radius:14px;box-shadow:0 12px 32px rgba(91,74,153,.1);padding:28px 28px 30px}
+.login label{font-size:13px;letter-spacing:.04em;color:#3a3346}
+.login form .input,.login input[type=text],.login input[type=password]{border-radius:8px;border:1px solid #d9cfe8;background:#fbf9fd;font-size:16px;min-height:44px}
+.login form .input:focus,.login input[type=text]:focus,.login input[type=password]:focus{border-color:#7f6ba6;box-shadow:0 0 0 1px #7f6ba6}
+.wp-core-ui .button-primary,#wp-submit{background:#7f6ba6!important;border-color:#7f6ba6!important;color:#fff!important;border-radius:999px!important;letter-spacing:.1em;min-height:40px;padding:0 24px;font-weight:500}
+.wp-core-ui .button-primary:hover,.wp-core-ui .button-primary:focus,#wp-submit:hover,#wp-submit:focus{background:#5b4a99!important;border-color:#5b4a99!important;box-shadow:none!important}
+.login .button.wp-hide-pw .dashicons{color:#7f6ba6}
+.login input[type=checkbox]:checked{background:#7f6ba6;border-color:#7f6ba6}.login input[type=checkbox]:checked::before{filter:brightness(0) invert(1)}
+.login #nav,.login #backtoblog{text-align:center;padding:0}
+.login #nav a,.login #backtoblog a{color:#5b4a99;font-size:12.5px;letter-spacing:.04em}
+.login .message,.login .notice,.login #login_error{border-left-color:#7f6ba6;border-radius:8px}
+.language-switcher{display:none}
+</style>';
+});
+
+/* REST API からのユーザー情報（ログインID）の漏えいを防ぐ：未ログイン時は /wp/v2/users を返さない */
+add_filter('rest_endpoints', function ($endpoints) {
+  if (is_user_logged_in()) return $endpoints;
+  foreach (array_keys($endpoints) as $route) {
+    if (strpos($route, '/wp/v2/users') === 0) unset($endpoints[$route]);
+  }
+  return $endpoints;
+});
