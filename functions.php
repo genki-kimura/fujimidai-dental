@@ -803,7 +803,7 @@ add_action( 'wpseo_add_opengraph_images', function ( $images ) {
 } );
 
 /* ----------------------------------------
-ログイン画面（医院ロゴ＋TOPの写真を背景に、サイトの紫で統一）
+ログイン画面（医院ロゴ＋院内写真を背景に、サイトの紫で統一）
 ---------------------------------------- */
 add_filter('login_headerurl', function () { return home_url('/'); });
 add_filter('login_headertext', function () { return '富士見台さくら歯科'; });
@@ -815,11 +815,11 @@ add_action('login_enqueue_scripts', function () {
 add_action('login_head', function () {
   $uri  = get_template_directory_uri();
   $logo = esc_url($uri . '/img/Logo.png');
-  $bg   = esc_url($uri . '/img/Mv01.webp');
+  $bg   = esc_url($uri . '/img/Mv04.webp'); // 院内（待合室）
   echo '<style>
 body.login{background:#f7f4fb;font-family:"Noto Sans JP",sans-serif;color:#3a3346;position:relative}
-body.login::before{content:"";position:fixed;inset:-40px;background:url(' . $bg . ') center/cover no-repeat;filter:blur(14px);opacity:.5;z-index:-2}
-body.login::after{content:"";position:fixed;inset:0;background:linear-gradient(160deg,rgba(247,244,251,.72),rgba(239,231,248,.6));z-index:-1}
+body.login::before{content:"";position:fixed;inset:-40px;background:url(' . $bg . ') center/cover no-repeat;filter:blur(5px);opacity:.85;z-index:-2}
+body.login::after{content:"";position:fixed;inset:0;background:linear-gradient(160deg,rgba(247,244,251,.55),rgba(239,231,248,.4));z-index:-1}
 #login{width:360px;padding:8vh 0 24px}
 .login h1.wp-login-logo a{background:url(' . $logo . ') center/contain no-repeat!important;width:240px!important;height:57px!important;margin:0 auto 10px;display:block}
 .login h1.wp-login-logo::after{content:"管理画面ログイン";display:block;text-align:center;margin:0 0 26px;font-family:"Shippori Mincho",serif;font-size:13px;letter-spacing:.2em;color:#7f6ba6}
