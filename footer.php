@@ -324,10 +324,15 @@ $is_implant_lp = is_page_template('implant-lp.php');
     <script>
     const setTimeOutFalse = () => { const instance = window.responsiveVoice; if (instance) { instance.enableEstimationTimeout = false } setTimeout(() => setTimeOutFalse(), 100); }; setTimeOutFalse();
     </script>
-    <?php // AIに質問ボタンは「TOPへ戻る」・追従CTAと重ならないよう、下余白（mb）を画面幅で切り替え ?>
+    <?php // AIに質問ボタンは「TOPへ戻る」・追従CTAと重ならないよう、下余白（mb）を画面幅で切り替え（SPは「TOPへ戻る」の左に横並び） ?>
+    <style>
+    @media (max-width: 767px) {
+        iframe[src*="console.nomoca-ai.com/chatbot-button"] { right: 30px !important; }
+    }
+    </style>
     <script>
     (function () {
-        var mb = window.matchMedia('(max-width: 767px)').matches ? '130px' : '115px';
+        var mb = window.matchMedia('(max-width: 767px)').matches ? '65px' : '115px';
         var s = document.createElement('script');
         s.src = 'https://console.nomoca-ai.com/api/chatbot?bid=NDI3MTM5NTItNjU3MS01OGYxLTVmN2ItZmY2MWEzMmY5NTBkOkJvdDozNTQ=&mb=' + mb;
         document.body.appendChild(s);
