@@ -114,7 +114,7 @@ $menu_treatment = array(
 
 // 予約ボタン・電話（予約リンクと外来の電話番号は「フッター設定」の値を使います）
 $menu_web_url   = $header_field('cta_web_url', 'https://sakura-dc.reserve.ne.jp/sp/index.php?');
-$menu_white_url = $header_field('cta_white_url', 'https://whiteessence.resv.jp/reserve/calendar.php?_gl=1%2A1noyu9q%2A_gcl_au%2AOTk2MzI4MDgxLjE3OTQ0NjE1ODA.%2A_ga%2AMzAyODE3NjMzLjE3ODkwMTY0NjQ.%2A_ga_3LL4QF1Q3N%2AczE3OTQ0NjE1ODEkbzkkZzEkdDE3OTQ0NjE1ODEkajYwJGwwJGgw&_rb_uid=608ee08355bc340a45a883b2edc23d161785999482658&_rb_sid=67511789016467601&hc_uus=fe5c5ce0b55cc9f550f5976a45949983&matid#_rb_uid=608ee08355bc340a45a883b2edc23d161785999482658&_rb_sid=67511789016467601&hc_uus=fe5c5ce0b55cc9f550f5976a45949983&matid');
+$menu_white_url = $header_field('cta_white_url', 'https://www.whiteessence.com/clinic/tokyo/327/?rwg_token=AFd1xnEbnbzdaLtZ7w0Lf216omKkrjDwqmWfQttTmuMpl8OyO5K-Uhj3CjqdHUfrcj9spQ3MX-siLZNdJCOJUkdtTcdwLt2QQA%3D%3D');
 $menu_tel_out   = $header_field('cta_tel', '03-5848-9373');
 $menu_tel_visit = '03-5848-8484';
 $menu_tel_href  = function ($tel) {
