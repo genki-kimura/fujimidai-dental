@@ -546,7 +546,7 @@ $wl_consult = array(
     'en'        => 'BRIDAL CONSULTATION',
     'title'     => array('大切な”ハレノヒ”の{br}日程が決まったら、', '早めのご相談を。'),
     'web_label' => 'WEB予約はこちら',
-    'web_url'   => $wl_consult_web ?: 'https://whiteessence.resv.jp/reserve/calendar.php?_gl=1%2A1noyu9q%2A_gcl_au%2AOTk2MzI4MDgxLjE3OTQ0NjE1ODA.%2A_ga%2AMzAyODE3NjMzLjE3ODkwMTY0NjQ.%2A_ga_3LL4QF1Q3N%2AczE3OTQ0NjE1ODEkbzkkZzEkdDE3OTQ0NjE1ODEkajYwJGwwJGgw&_rb_uid=608ee08355bc340a45a883b2edc23d161785999482658&_rb_sid=67511789016467601&hc_uus=fe5c5ce0b55cc9f550f5976a45949983&matid#_rb_uid=608ee08355bc340a45a883b2edc23d161785999482658&_rb_sid=67511789016467601&hc_uus=fe5c5ce0b55cc9f550f5976a45949983&matid', // 設定が空のときはホワイトニング予約（ヘッダーと同じURL）
+    'web_url'   => $wl_consult_web ?: 'https://www.whiteessence.com/clinic/tokyo/327/?rwg_token=AFd1xnEbnbzdaLtZ7w0Lf216omKkrjDwqmWfQttTmuMpl8OyO5K-Uhj3CjqdHUfrcj9spQ3MX-siLZNdJCOJUkdtTcdwLt2QQA%3D%3D', // 設定が空のときはホワイトニング予約（ヘッダーと同じURL）
     'tel'       => $wl_consult_tel ?: '03-5848-9373',
     'tel_icon'  => 'whitening-lp-bridal-consultation02.webp', // 電話番号の前のアイコン（未設置の間は、CSSの電話マークが表示されます）
     'image'     => array('whitening-lp-bridal-consultation01.webp', 'ブーケとベールをつけて振り返り、微笑む花嫁', 1122, 1402),
