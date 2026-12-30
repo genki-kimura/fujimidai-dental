@@ -327,7 +327,7 @@ $is_implant_lp = is_page_template('implant-lp.php');
     <?php // AIに質問ボタンは「TOPへ戻る」・追従CTAと重ならないよう、下余白（mb）を画面幅で切り替え（SPは「TOPへ戻る」の左に横並び） ?>
     <style>
     @media (max-width: 767px) {
-        iframe[src*="console.nomoca-ai.com/chatbot-button"] { right: 30px !important; }
+        iframe[src*="console.nomoca-ai.com/chatbot-button"]:not([style*="100vw"]) { right: 30px !important; } /* ボタン表示時のみ。チャットを開いた全画面時はずらさない */
     }
     </style>
     <script>
